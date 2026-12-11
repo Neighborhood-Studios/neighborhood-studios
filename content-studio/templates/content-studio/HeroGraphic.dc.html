@@ -7,20 +7,20 @@
 </head>
 <body>
 <x-dc>
-<helmet><script src="./ds-base.js"></script></helmet>
-<div style="position:relative;width:100%;aspect-ratio:1200/630;container-type:inline-size;overflow:hidden;background:#f5efe2;display:grid;grid-template-columns:48% 52%;font-family:var(--font-sans);">
-<div class="nbs-grain" style="position:relative;display:flex;flex-direction:column;justify-content:space-between;padding:4.2cqw 3.4cqw 3.6cqw 4.4cqw;background:var(--paper);min-width:0;">
+<helmet><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;0,6..72,700;0,6..72,800;1,6..72,400;1,6..72,500;1,6..72,600&family=Hanken+Grotesk:wght@400;500;600;700;800&family=Shantell+Sans:ital,wght@0,400;0,500;0,600;0,700;1,500;1,600&family=DM+Mono:ital,wght@0,400;0,500;1,400&display=swap"></helmet>
+<div style="position:relative;width:100%;aspect-ratio:1200/630;container-type:inline-size;overflow:hidden;background:#f5efe2;display:grid;grid-template-columns:48% 52%;font-family:Hanken Grotesk, system-ui, sans-serif;">
+<div style="position:relative;display:flex;flex-direction:column;justify-content:space-between;padding:4.2cqw 3.4cqw 3.6cqw 4.4cqw;background:#f5efe2;min-width:0;">
 <div style="display:flex;align-items:center;gap:1.2cqw;">
 <img src="assets/mark.png" alt="" style="width:4.4cqw;height:4.4cqw;object-fit:contain;">
-<span style="font-family:var(--font-display);font-size:2.2cqw;letter-spacing:.03em;text-transform:uppercase;color:var(--nbs-ink);line-height:1;">Neighborhood Studios</span>
+<span style="font-family:Anton, Arial Narrow, sans-serif;font-size:2.2cqw;letter-spacing:.03em;text-transform:uppercase;color:#2e2e2e;line-height:1;">Neighborhood Studios</span>
 </div>
 <div>
-<div style="font-family:var(--font-mono);font-size:1.25cqw;letter-spacing:.18em;text-transform:uppercase;color:var(--brick);">{{ title }} · {{ topic }}</div>
-<div style="font-family:var(--font-serif);font-weight:600;font-size:4cqw;line-height:1.08;letter-spacing:-.01em;color:var(--nbs-ink);margin-top:1.5cqw;text-wrap:pretty;">{{ titleA }} <span style="font-style:italic;background:linear-gradient(180deg,transparent 60%,var(--nbs-yellow) 60%,var(--nbs-yellow) 93%,transparent 93%);padding:0 .1em;">{{ titleB }}</span></div>
+<div style="font-family:DM Mono, ui-monospace, monospace;font-size:1.25cqw;letter-spacing:.18em;text-transform:uppercase;color:#c2402d;">{{ title }} · {{ topic }}</div>
+<div style="font-family:Newsreader, Georgia, serif;font-weight:600;font-size:4cqw;line-height:1.08;letter-spacing:-.01em;color:#2e2e2e;margin-top:1.5cqw;text-wrap:pretty;">{{ titleA }} <span style="font-style:italic;background:linear-gradient(180deg,transparent 60%,#ffee00 60%,#ffee00 93%,transparent 93%);padding:0 .1em;">{{ titleB }}</span></div>
 </div>
 <div style="display:flex;align-items:flex-end;justify-content:space-between;gap:2cqw;">
-<span style="font-family:var(--font-mono);font-size:1.2cqw;letter-spacing:.04em;color:var(--nbs-ink-soft);">writing.neighborhoodstudios.com</span>
-<span style="font-family:var(--font-hand);font-weight:600;font-size:2.1cqw;color:var(--cobalt);transform:rotate(-5deg);white-space:nowrap;">the full read ↗</span>
+<span style="font-family:DM Mono, ui-monospace, monospace;font-size:1.2cqw;letter-spacing:.04em;color:#54504a;">writing.neighborhoodstudios.com</span>
+<span style="font-family:Shantell Sans, cursive;font-weight:600;font-size:2.1cqw;color:#2b4c9b;transform:rotate(-5deg);white-space:nowrap;">the full read ↗</span>
 </div>
 </div>
 <div style="position:relative;overflow:hidden;background:#cfc6b4;">
@@ -28,9 +28,9 @@
 <div style="position:absolute;inset:0;box-shadow:inset 1.2cqw 0 2.4cqw rgba(0,0,0,.18);"></div>
 </div>
 <div style="position:absolute;left:calc(48% - 4.6cqw);top:2.4cqw;width:9cqw;height:2.6cqw;transform:rotate(-7deg);background:rgba(255,238,0,.62);border:1px solid rgba(46,46,46,.12);"></div>
-<div style="position:absolute;left:66cqw;top:7.9cqw;width:46cqw;height:6.2cqw;transform:rotate(45deg);background:var(--nbs-yellow);box-shadow:0 .6cqw 1.6cqw rgba(0,0,0,.38);display:flex;align-items:center;justify-content:center;">
+<div style="position:absolute;left:66cqw;top:7.9cqw;width:46cqw;height:6.2cqw;transform:rotate(45deg);background:#ffee00;box-shadow:0 .6cqw 1.6cqw rgba(0,0,0,.38);display:flex;align-items:center;justify-content:center;">
 <div style="position:absolute;left:0;right:0;top:.55cqw;bottom:.55cqw;border-top:.16cqw dashed rgba(46,46,46,.5);border-bottom:.16cqw dashed rgba(46,46,46,.5);"></div>
-<span style="font-family:var(--font-display);font-size:2.7cqw;letter-spacing:.05em;text-transform:uppercase;color:var(--nbs-ink);line-height:1;">Research report</span>
+<span style="font-family:Anton, Arial Narrow, sans-serif;font-size:2.7cqw;letter-spacing:.05em;text-transform:uppercase;color:#2e2e2e;line-height:1;">Research report</span>
 </div>
 </div>
 </x-dc>
