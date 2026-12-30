@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Four-letter type quiz</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  /* layout: one narrow column, a single card that swaps between question and result */
+  --paper:#eef1f6; --card:#ffffff; --ink:#131a2b; --soft:#5a6478; --line:#d5dbe6;
+  --accent:#2447d6; --accent-ink:#ffffff; --wash:#e3e9fb; --mark:#f2a71b;
+  --display:"Bricolage Grotesque","Avenir Next","Segoe UI",sans-serif;
+  --body:"Instrument Sans","Helvetica Neue",Arial,sans-serif;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;
+  --paper:#0e1220; --card:#171d30; --ink:#eef1f8; --soft:#9aa4ba; --line:#2b3350;
+  --accent:#7f97ff; --accent-ink:#0e1220; --wash:#222c52; --mark:#f6b93b;}}
+:root[data-theme="dark"]{color-scheme:dark;
+  --paper:#0e1220; --card:#171d30; --ink:#eef1f8; --soft:#9aa4ba; --line:#2b3350;
+  --accent:#7f97ff; --accent-ink:#0e1220; --wash:#222c52; --mark:#f6b93b;}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--paper);color:var(--ink);font-family:var(--body);font-size:17px;line-height:1.5;padding:24px 16px 48px}
+main{max-width:560px;margin:0 auto;display:flex;flex-direction:column;gap:20px}
+button{font:inherit;color:inherit;cursor:pointer}
+button:focus-visible,a:focus-visible{outline:3px solid var(--mark);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<main>
+
+<style>
+header h1{font-family:var(--display);font-weight:700;font-size:28px;line-height:1.1;margin:0;text-wrap:balance}
+header p{margin:6px 0 0;color:var(--soft);font-size:15px}
+</style>
+<header>
+  <h1>Four-letter type quiz</h1>
+  <p>30 quick either-or questions. Go with your gut, and answer as you are off the clock.</p>
+</header>
+
+<style>
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:22px 20px}
+.meta{display:flex;justify-content:space-between;align-items:center;gap:12px;font-size:14px;color:var(--soft);font-variant-numeric:tabular-nums}
+.back{background:none;border:1px solid var(--line);border-radius:999px;padding:6px 14px;font-size:14px}
+.back[hidden]{display:none}
+.track{height:6px;background:var(--wash);border-radius:3px;margin:12px 0 22px;overflow:hidden}
+.fill{height:100%;width:0;background:var(--accent);border-radius:3px;transition:width .25s}
+.prompt{font-family:var(--display);font-weight:500;font-size:24px;line-height:1.2;margin:0 0 18px;text-wrap:balance}
+.opts{display:flex;flex-direction:column;gap:12px}
+.opt{text-align:left;background:var(--card);border:1.5px solid var(--line);border-radius:14px;padding:16px 18px;min-height:60px;font-size:17px;font-weight:500;transition:border-color .15s,background .15s}
+.opt:hover{border-color:var(--accent)}
+.opt.on{background:var(--wash);border-color:var(--accent)}
+</style>
+<section class="card" id="quiz" aria-live="polite">
+  <div class="meta"><span id="count">Question 1 of 30</span><button class="back" id="back" hidden>Back</button></div>
+  <div class="track"><div class="fill" id="fill"></div></div>
+  <p class="prompt" id="prompt">After a long week, I recharge…</p>
+  <div class="opts">
+    <button class="opt" id="optA">Out with people</button>
+    <button class="opt" id="optB">With time to myself</button>
+  </div>
+</section>
+
+<style>
+#result[hidden]{display:none}
+.eyebrow{font-size:14px;color:var(--soft);margin:0}
+.letters{display:flex;gap:10px;margin:8px 0 6px}
+.letters span{font-family:var(--display);font-weight:700;font-size:44px;line-height:1;width:64px;height:76px;display:grid;place-items:center;background:var(--accent);color:var(--accent-ink);border-radius:12px}
+.letters span.close{background:var(--mark);color:#131a2b}
+.note{font-size:14px;color:var(--soft);margin:0 0 20px}
+.pair{padding:14px 0;border-top:1px solid var(--line)}
+.pair .row{display:flex;justify-content:space-between;font-size:15px;font-variant-numeric:tabular-nums}
+.pair .win{font-weight:600}
+.pair .lose{color:var(--soft)}
+.bar{display:flex;height:10px;border-radius:5px;overflow:hidden;background:var(--wash);margin:8px 0}
+.bar i{display:block;background:var(--accent)}
+.bar.right{justify-content:flex-end}
+.pair p{margin:0;font-size:15px;color:var(--soft)}
+.actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
+.actions button{flex:1 1 150px;min-height:48px;border-radius:12px;border:1.5px solid var(--line);background:var(--card);font-weight:600}
+.actions .primary{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+</style>
+<section class="card" id="result" hidden>
+  <p class="eyebrow">Your type</p>
+  <div class="letters" id="letters"></div>
+  <p class="note" id="note"></p>
+  <div id="pairs"></div>
+  <div class="actions">
+    <button class="primary" id="copy">Copy my result</button>
+    <button id="retake">Retake the quiz</button>
+  </div>
+</section>
+
+<style>
+footer{font-size:13px;color:var(--soft);line-height:1.45}
+</style>
+<footer>For self-reflection only. This is an informal quiz, not the official Myers-Briggs Type Indicator, and it isn't affiliated with its publisher. Your answers stay in this browser.</footer>
+
+</main>
+<script>
+const Q=[
+["EI","After a long week, I recharge","Out with people","With time to myself"],
+["SN","I put more trust in","Hard facts I can verify","Hunches and reading between the lines"],
+["TF","Facing a problem, I first","Analyze it objectively","Think about who it affects"],
+["JP","I feel better","Once it's decided","While options are still open"],
+["EI","In a group, I'd rather","Be in the spotlight","Stay out of it"],
+["SN","A new idea appeals to me when","It has a practical use","It's interesting in itself"],
+["TF","What matters more","One fair standard for everyone","Compassion, with exceptions when warranted"],
+["JP","My natural order is","Work first, then play","Play now, finish later"],
+["EI","Faced with something new, I","Jump in and figure it out after","Think it over, then move"],
+["SN","I admire more","Common sense and realism","Imagination and originality"],
+["TF","I more naturally","Spot what's wrong","Notice what to appreciate"],
+["JP","With goals, I","Set them and hit them on schedule","Adjust them as I learn more"],
+["EI","I work out ideas by","Talking them through","Mulling them privately"],
+["SN","With skills, I'd rather","Perfect the ones I have","Pick up new ones, then get restless"],
+["TF","At my worst, people might call me","Cold or blunt","Too emotional or soft"],
+["JP","I prefer","Knowing what I'm walking into","Adapting as I go"],
+["EI","With personal stuff, I'm","An open book","Selective about who knows"],
+["SN","When I describe something, I'm","Precise and detailed","Big picture, with metaphors"],
+["TF","If I had to choose","Honest over tactful","Tactful along with honest"],
+["JP","I care more about","Getting it done","How it gets done"],
+["EI","In conversation, I mostly","Talk","Listen"],
+["SN","When I explain something, I go","Step by step, in order","All over, jumping between points"],
+["TF","A feeling counts when","It makes logical sense","It's felt, logical or not"],
+["JP","More satisfying","Finishing a project","Starting one"],
+["EI","When I'm excited","Everyone can tell","I keep it fairly quiet"],
+["SN","My mind mostly lives in","What's happening now","What could happen next"],
+["TF","I'm driven more by","Achieving things","Being appreciated"],
+["JP","Deadlines are","Firm","Flexible"],
+["EI","Asked a question, I","Answer right away","Want a beat to think"],
+["EI","I'd rather know","A little about many things","A lot about a few things"]
+];
+const INFO={
+E:["Extraversion","You get energy from people and activity, and you think best out loud."],
+I:["Introversion","You get energy from time alone, and you think things through before sharing."],
+S:["Sensing","You trust concrete facts and experience, and you like ideas you can use."],
+N:["Intuition","You trust patterns and possibilities, and you like ideas for their own sake."],
+T:["Thinking","You decide by stepping back and weighing the logic."],
+F:["Feeling","You decide by weighing values and the effect on people."],
+J:["Judging","You like things planned, decided and finished."],
+P:["Perceiving","You like to stay flexible and keep options open."]
+};
+const PAIRS=["EI","SN","TF","JP"];
+const $=id=>document.getElementById(id);
+let state={ans:[],i:0};
+
+function tally(){
+  const c={};for(const k in INFO)c[k]=0;
+  Q.forEach((q,n)=>{if(state.ans[n]===0||state.ans[n]===1)c[q[0][state.ans[n]]]++;});
+  return c;
+}
+function typeOf(c){return PAIRS.map(p=>c[p[0]]>=c[p[1]]?p[0]:p[1]).join("");}
+function el(tag,cls,txt){const e=document.createElement(tag);if(cls)e.className=cls;if(txt!=null)e.textContent=txt;return e;}
+
+function render(){
+  const done=state.i>=Q.length;
+  $("quiz").hidden=done;$("result").hidden=!done;
+  $("quiz").style.display=done?"none":"";
+  if(done)return showResult();
+  const q=Q[state.i];
+  $("count").textContent="Question "+(state.i+1)+" of "+Q.length;
+  $("back").hidden=state.i===0;
+  $("fill").style.width=Math.round(state.i/Q.length*100)+"%";
+  $("prompt").textContent=q[1]+"…";
+  $("optA").textContent=q[2];$("optB").textContent=q[3];
+  $("optA").classList.toggle("on",state.ans[state.i]===0);
+  $("optB").classList.toggle("on",state.ans[state.i]===1);
+}
+function showResult(){
+  const c=tally(),type=typeOf(c);
+  const L=$("letters");L.textContent="";
+  const close=[];
+  PAIRS.forEach((p,n)=>{
+    const s=el("span","",type[n]);
+    if(Math.abs(c[p[0]]-c[p[1]])<=1){s.className="close";close.push(INFO[p[0]][0]+" vs "+INFO[p[1]][0]);}
+    L.appendChild(s);
+  });
+  L.setAttribute("aria-label","Your type is "+type);
+  $("note").textContent=close.length?"Close call on "+close.join(" and ")+" (highlighted). You could reasonably land on either side there.":"Every pair came out with a clear lean.";
+  const box=$("pairs");box.textContent="";
+  PAIRS.forEach(p=>{
+    const a=c[p[0]],b=c[p[1]],t=a+b,aw=a>=b,w=aw?p[0]:p[1];
+    const d=el("div","pair"),r=el("div","row");
+    r.appendChild(el("span",aw?"win":"lose",INFO[p[0]][0]+" "+a));
+    r.appendChild(el("span",aw?"lose":"win",b+" "+INFO[p[1]][0]));
+    const bar=el("div","bar"+(aw?"":" right")),f=el("i");
+    f.style.width=Math.round((aw?a:b)/t*100)+"%";bar.appendChild(f);
+    d.appendChild(r);d.appendChild(bar);d.appendChild(el("p","",INFO[w][1]));
+    box.appendChild(d);
+  });
+}
+function answer(v){state.ans[state.i]=v;state.i++;render();window.scrollTo(0,0);}
+$("optA").onclick=()=>answer(0);
+$("optB").onclick=()=>answer(1);
+$("back").onclick=()=>{if(state.i>0){state.i--;render();}};
+$("retake").onclick=()=>{state={ans:[],i:0};$("copy").textContent="Copy my result";render();window.scrollTo(0,0);};
+$("copy").onclick=async()=>{
+  const c=tally(),text="My four-letter type: "+typeOf(c)+" ("+PAIRS.map(p=>p[0]+" "+c[p[0]]+" / "+p[1]+" "+c[p[1]]).join(", ")+")";
+  try{await navigator.clipboard.writeText(text);$("copy").textContent="Copied";}
+  catch(e){$("copy").textContent="Couldn't copy. Take a screenshot instead";}
+};
+function start(d){
+  if(d&&Array.isArray(d.ans)&&typeof d.i==="number")state={ans:d.ans.slice(0,Q.length),i:Math.min(Math.max(d.i,0),Q.length)};
+  render();
+}
+const hot=window.claude&&window.claude.hot;
+if(hot&&hot.snapshot)hot.snapshot(()=>state);
+if(hot&&hot.ready)hot.ready(start);else start((hot&&hot.data)||{});
+</script>
+</body>
+</html>
